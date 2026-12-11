@@ -1,1 +1,47 @@
-Welcome to the PyBase wiki!
+# PyBase API documentation
+
+This is the reference for the PyBase HTTP API: every endpoint a client can call, what it expects, and what it returns. It applies to PyBase 0.2.0.
+
+## Pages
+
+| Page | What it covers |
+|---|---|
+| [Overview](Overview) | Base URL, authentication, request bodies, the error format, API rules, health check |
+| [Collections](Collections) | Creating and changing collections and their fields (superusers only) |
+| [Records](Records) | Listing, viewing, creating, updating and deleting records; `expand` and `fields` |
+| [Filters](Filters) | The filter and sort syntax used by queries, API rules and realtime |
+| [Auth](Auth) | Password login, token refresh, auth methods, superusers |
+| [Realtime](Realtime) | Live record changes over Server-Sent Events |
+
+## Endpoint index
+
+| Method | Path | Page |
+|---|---|---|
+| GET | `/api/health` | [Overview](Overview#health-check) |
+| GET | `/api/collections` | [Collections](Collections#list-collections) |
+| GET | `/api/collections/meta/scaffolds` | [Collections](Collections#scaffolds) |
+| GET | `/api/collections/{collection}` | [Collections](Collections#view-a-collection) |
+| POST | `/api/collections` | [Collections](Collections#create-a-collection) |
+| PATCH | `/api/collections/{collection}` | [Collections](Collections#update-a-collection) |
+| DELETE | `/api/collections/{collection}` | [Collections](Collections#delete-a-collection) |
+| DELETE | `/api/collections/{collection}/truncate` | [Collections](Collections#truncate-a-collection) |
+| GET | `/api/collections/{collection}/records` | [Records](Records#list-records) |
+| GET | `/api/collections/{collection}/records/{id}` | [Records](Records#view-a-record) |
+| POST | `/api/collections/{collection}/records` | [Records](Records#create-a-record) |
+| PATCH | `/api/collections/{collection}/records/{id}` | [Records](Records#update-a-record) |
+| DELETE | `/api/collections/{collection}/records/{id}` | [Records](Records#delete-a-record) |
+| GET | `/api/collections/{collection}/auth-methods` | [Auth](Auth#auth-methods) |
+| POST | `/api/collections/{collection}/auth-with-password` | [Auth](Auth#log-in-with-a-password) |
+| POST | `/api/collections/{collection}/auth-refresh` | [Auth](Auth#refresh-a-token) |
+| GET | `/api/realtime` | [Realtime](Realtime#connect) |
+| POST | `/api/realtime` | [Realtime](Realtime#set-subscriptions) |
+
+`{collection}` is always a collection name or id.
+
+## Clients
+
+The API is compatible with the official JavaScript SDK of the project PyBase is based on (see the Credits in the main [README](https://github.com/1sun12/PyBase/blob/main/README.md)). Any HTTP client works too: every example here uses `curl`.
+
+## Not available yet
+
+File uploads and downloads, batch requests, email flows (verification, password reset, email change), OTP, MFA, OAuth2, impersonation, view collections, settings, logs, backups and crons. These routes return 404 until they are added.

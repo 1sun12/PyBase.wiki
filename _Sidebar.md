@@ -1,6 +1,15 @@
-**PyBase API**
+**PyBase**
 
 - [Home](Home)
+
+**Guides**
+
+- [Getting started](GettingStarted)
+- [Python](Python)
+- [Running PyBase](Running)
+
+**API reference**
+
 - [Overview](Overview)
 - [Collections](Collections)
 - [Views](Views)

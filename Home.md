@@ -1,6 +1,6 @@
 # PyBase API documentation
 
-This is the reference for the PyBase HTTP API: every endpoint a client can call, what it expects, and what it returns. It applies to PyBase 0.2.2.
+This is the reference for the PyBase HTTP API: every endpoint a client can call, what it expects, and what it returns. It applies to PyBase 0.2.3.
 
 ## Pages
 
@@ -11,6 +11,7 @@ This is the reference for the PyBase HTTP API: every endpoint a client can call,
 | [Records](Records) | Listing, viewing, creating, updating and deleting records; `expand` and `fields` |
 | [Filters](Filters) | The filter and sort syntax used by queries, API rules and realtime |
 | [Auth](Auth) | Password login, token refresh, auth methods, superusers |
+| [Email](Email) | SMTP setup, email verification, password reset, email change, login alerts |
 | [Realtime](Realtime) | Live record changes over Server-Sent Events |
 | [Files](Files) | Uploading, downloading, thumbnails and protected files |
 | [Batch](Batch) | Several record changes in one transaction |
@@ -36,6 +37,12 @@ This is the reference for the PyBase HTTP API: every endpoint a client can call,
 | GET | `/api/collections/{collection}/auth-methods` | [Auth](Auth#auth-methods) |
 | POST | `/api/collections/{collection}/auth-with-password` | [Auth](Auth#log-in-with-a-password) |
 | POST | `/api/collections/{collection}/auth-refresh` | [Auth](Auth#refresh-a-token) |
+| POST | `/api/collections/{collection}/request-verification` | [Email](Email#verify-an-email) |
+| POST | `/api/collections/{collection}/confirm-verification` | [Email](Email#verify-an-email) |
+| POST | `/api/collections/{collection}/request-password-reset` | [Email](Email#reset-a-password) |
+| POST | `/api/collections/{collection}/confirm-password-reset` | [Email](Email#reset-a-password) |
+| POST | `/api/collections/{collection}/request-email-change` | [Email](Email#change-an-email) |
+| POST | `/api/collections/{collection}/confirm-email-change` | [Email](Email#change-an-email) |
 | GET | `/api/realtime` | [Realtime](Realtime#connect) |
 | POST | `/api/realtime` | [Realtime](Realtime#set-subscriptions) |
 | GET | `/api/files/{collection}/{recordId}/{filename}` | [Files](Files#download) |
@@ -43,6 +50,7 @@ This is the reference for the PyBase HTTP API: every endpoint a client can call,
 | POST | `/api/batch` | [Batch](Batch#send-a-batch) |
 | GET | `/api/settings` | [Settings](Settings#view-the-settings) |
 | PATCH | `/api/settings` | [Settings](Settings#update-the-settings) |
+| POST | `/api/settings/test/email` | [Email](Email#set-up-smtp) |
 
 `{collection}` is always a collection name or id.
 
@@ -52,4 +60,4 @@ The API is compatible with the official JavaScript SDK of the project PyBase is 
 
 ## Not available yet
 
-Email flows (verification, password reset, email change), OTP, MFA, OAuth2, impersonation, view collections, importing collections, logs, backups and crons. These routes return 404 until they are added.
+OTP, MFA, OAuth2, impersonation, view collections, importing collections, logs, backups and crons. These routes return 404 until they are added.

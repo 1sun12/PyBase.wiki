@@ -6,6 +6,7 @@
 - [Records](Records)
 - [Filters](Filters)
 - [Auth](Auth)
+- [Email](Email)
 - [Realtime](Realtime)
 - [Files](Files)
 - [Batch](Batch)

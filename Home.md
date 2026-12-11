@@ -1,6 +1,6 @@
 # PyBase API documentation
 
-This is the reference for the PyBase HTTP API: every endpoint a client can call, what it expects, and what it returns. It applies to PyBase 0.2.5.
+This is the reference for the PyBase HTTP API: every endpoint a client can call, what it expects, and what it returns. It applies to PyBase 0.2.6.
 
 ## Pages
 
@@ -8,6 +8,7 @@ This is the reference for the PyBase HTTP API: every endpoint a client can call,
 |---|---|
 | [Overview](Overview) | Base URL, authentication, request bodies, the error format, API rules, health check |
 | [Collections](Collections) | Creating and changing collections and their fields (superusers only) |
+| [Views](Views) | Read-only collections made from an SQL query |
 | [Records](Records) | Listing, viewing, creating, updating and deleting records; `expand` and `fields` |
 | [Filters](Filters) | The filter and sort syntax used by queries, API rules and realtime |
 | [Auth](Auth) | Password login, one-time codes, MFA, token refresh, impersonation, superusers |
@@ -30,6 +31,8 @@ This is the reference for the PyBase HTTP API: every endpoint a client can call,
 | PATCH | `/api/collections/{collection}` | [Collections](Collections#update-a-collection) |
 | DELETE | `/api/collections/{collection}` | [Collections](Collections#delete-a-collection) |
 | DELETE | `/api/collections/{collection}/truncate` | [Collections](Collections#truncate-a-collection) |
+| PUT | `/api/collections/import` | [Collections](Collections#import-collections) |
+| POST | `/api/collections/meta/dry-run-view` | [Views](Views#try-a-query) |
 | GET | `/api/collections/{collection}/records` | [Records](Records#list-records) |
 | GET | `/api/collections/{collection}/records/{id}` | [Records](Records#view-a-record) |
 | POST | `/api/collections/{collection}/records` | [Records](Records#create-a-record) |
@@ -67,4 +70,4 @@ The API is compatible with the official JavaScript SDK of the project PyBase is 
 
 ## Not available yet
 
-View collections, importing collections, logs, backups and crons. These routes return 404 until they are added.
+Logs, backups and crons. These routes return 404 until they are added.

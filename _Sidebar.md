@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Overview](Overview)
 - [Collections](Collections)
+- [Views](Views)
 - [Records](Records)
 - [Filters](Filters)
 - [Auth](Auth)

@@ -7,3 +7,6 @@
 - [Filters](Filters)
 - [Auth](Auth)
 - [Realtime](Realtime)
+- [Files](Files)
+- [Batch](Batch)
+- [Settings](Settings)

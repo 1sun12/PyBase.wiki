@@ -76,7 +76,9 @@ Every field has `name`, `type`, and the common options `id`, `system`, `hidden`,
 | `verificationToken`, `passwordResetToken`, `emailChangeToken` | The same two keys, for the links in [emails](Email) (1 day, 30 minutes and 30 minutes by default). |
 | `verificationTemplate`, `resetPasswordTemplate`, `confirmEmailChangeTemplate` | `{"subject": "...", "body": "..."}`. See [email templates](Email#templates). |
 | `authAlert` | `{"enabled": true, "emailTemplate": {...}}`. Emails the owner about [logins from new devices](Email#login-alerts). |
-| `mfa`, `otp`, `oauth2` | Stored for compatibility. The features are not supported yet. **Turning on `mfa` has no effect: a password is still enough to log in.** |
+| `otp` | `{"enabled": false, "duration": 180, "length": 8, "emailTemplate": {...}}`. [One-time codes](Auth#one-time-codes). |
+| `mfa` | `{"enabled": false, "duration": 600, "rule": ""}`. [Two-step login](Auth#mfa). |
+| `oauth2` | `{"enabled": false, "providers": [], "mappedFields": {...}}`. [OAuth2 login](OAuth2). |
 
 The `_superusers` collection is protected so that its records can always log in: its rules can't be changed, password login stays on, and OAuth2 stays off.
 
